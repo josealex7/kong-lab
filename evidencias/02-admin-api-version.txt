@@ -1,0 +1,47 @@
+$ curl -i -s http://localhost:8001   (cuerpo resumido con python)
+HTTP/1.1 200 OK
+Date: Tue, 01 Dec 2026 23:00:11 GMT
+Content-Type: application/json; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: http://localhost:8002
+Access-Control-Allow-Credentials: true
+Content-Length: 16183
+X-Kong-Admin-Latency: 8
+Server: kong/3.9.5
+
+{
+  "version": "3.9.5",
+  "edition": "community",
+  "database": "postgres",
+  "role": "traditional",
+  "proxy_listeners": [
+    "0.0.0.0:8000",
+    "0.0.0.0:8443 ssl"
+  ],
+  "admin_listeners": [
+    "0.0.0.0:8001",
+    "0.0.0.0:8444 ssl"
+  ],
+  "admin_gui_listeners": [
+    "0.0.0.0:8002"
+  ],
+  "plugins_disponibles": 45
+}
+
+$ curl -i -s http://localhost:8000/   # proxy sin rutas
+HTTP/1.1 404 Not Found
+Date: Tue, 01 Dec 2026 23:00:11 GMT
+Content-Type: application/json; charset=utf-8
+Connection: keep-alive
+Content-Length: 103
+X-Kong-Response-Latency: 1
+Server: kong/3.9.5
+X-Kong-Request-Id: 2b97b90c971f4f44d4cdc00344054e5d
+
+{
+  "message":"no Route matched with those values",
+  "request_id":"2b97b90c971f4f44d4cdc00344054e5d"
+}
+
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8002   # Kong Manager
+200

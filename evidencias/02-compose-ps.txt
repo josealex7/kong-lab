@@ -1,0 +1,15 @@
+$ date -Iseconds
+2026-12-01T17:59:55-05:00
+$ docker compose ps -a
+SERVICE           IMAGE          STATUS                      PORTS
+httpbin           kong/httpbin   Up 32 seconds               80/tcp
+kong              kong:3.9       Up 19 seconds (healthy)     0.0.0.0:8000-8002->8000-8002/tcp, [::]:8000-8002->8000-8002/tcp, 0.0.0.0:8443-8444->8443-8444/tcp, [::]:8443-8444->8443-8444/tcp
+kong-db           postgres:16    Up 32 seconds (healthy)     5432/tcp
+kong-migrations   kong:3.9       Exited (0) 22 seconds ago   
+
+$ docker compose logs kong-migrations | tail -5
+session migrated up to: 001_add_ttl_index (executed)
+session migrated up to: 002_320_to_330 (executed)
+67 migrations processed
+67 executed
+Database is up-to-date
