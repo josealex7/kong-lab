@@ -1,0 +1,47 @@
+## key-auth + acl en /httpbin (allow: interno; app-a está en 'interno', app-b no)
+
+$ curl -i http://localhost:8000/httpbin/get   # sin credencial
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+WWW-Authenticate: Key
+X-Kong-Response-Latency: 0
+Server: kong/3.9.5
+X-Kong-Request-Id: b3492079a478bb6665f51844671d8a78
+
+{
+  "message":"No API key found in request",
+  "request_id":"b3492079a478bb6665f51844671d8a78"
+}
+
+
+$ curl -i http://localhost:8000/httpbin/get -H "apikey: clave-falsa"
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+WWW-Authenticate: Key
+X-Kong-Response-Latency: 2
+Server: kong/3.9.5
+X-Kong-Request-Id: a69dec374706931c0492dc1dedc63c39
+
+{
+  "message":"Unauthorized",
+  "request_id":"a69dec374706931c0492dc1dedc63c39"
+}
+
+
+$ curl -s http://localhost:8000/httpbin/headers -H "apikey: key-app-a"   # 200; Kong agrega X-Consumer-* al upstream
+{"headers":{"Accept":"*/*","Apikey":"key-app-a","Connection":"keep-alive","Host":"httpbin","User-Agent":"curl/8.5.0","X-Consumer-Groups":"interno","X-Consumer-Id":"7ac3cbc9-3da9-46fb-a750-f3ceb4555e18","X-Consumer-Username":"app-a","X-Credential-Identifier":"94adef17-d106-4dc3-a98b-d265cbf440bf","X-Forwarded-Host":"localhost","X-Forwarded-Path":"/httpbin/headers","X-Forwarded-Prefix":"/httpbin","X-Kong-Request-Id":"4086796336b4c904bb5cf10222928d73"}}
+
+HTTP 200
+
+$ curl -i http://localhost:8000/httpbin/get -H "apikey: key-app-b"   # autenticado pero sin grupo ACL
+HTTP/1.1 403 Forbidden
+Content-Type: application/json; charset=utf-8
+X-Kong-Response-Latency: 9
+Server: kong/3.9.5
+X-Kong-Request-Id: 62b09d6fc6ecf25e23024f46230b4a1d
+
+{
+  "message":"You cannot consume this service",
+  "request_id":"62b09d6fc6ecf25e23024f46230b4a1d"
+}
+

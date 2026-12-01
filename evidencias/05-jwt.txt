@@ -1,0 +1,33 @@
+## jwt en /jwt (consumer app-c, key app-c-iss, HS256)
+
+# Token generado con openssl:
+#   header  = {"alg":"HS256","typ":"JWT"}
+#   payload = {"iss":"app-c-iss"}
+#   token   = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcHAtYy1pc3MifQ.ZFgqxcPG8u4Bu983n-syHBmXEVTMFbZkzpcnr1KZvXE
+
+$ curl -i http://localhost:8000/jwt/get   # sin token
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+WWW-Authenticate: Bearer
+X-Kong-Response-Latency: 1
+Server: kong/3.9.5
+X-Kong-Request-Id: 5adb7874689e4611afa07252e4c04331
+
+{"message":"Unauthorized"}
+
+
+$ curl -i http://localhost:8000/jwt/get -H "Authorization: Bearer <token firmado con otro secreto>"
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+WWW-Authenticate: Bearer error="invalid_token"
+X-Kong-Response-Latency: 3
+Server: kong/3.9.5
+X-Kong-Request-Id: 886f6478debd157808d1ac29e107f462
+
+{"message":"Invalid signature"}
+
+
+$ curl -s http://localhost:8000/jwt/headers -H "Authorization: Bearer <token válido>"
+{"headers":{"Accept":"*/*","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcHAtYy1pc3MifQ.ZFgqxcPG8u4Bu983n-syHBmXEVTMFbZkzpcnr1KZvXE","Connection":"keep-alive","Host":"httpbin","User-Agent":"curl/8.5.0","X-Consumer-Id":"f20817f8-3699-46af-a66e-e50004556757","X-Consumer-Username":"app-c","X-Credential-Identifier":"app-c-iss","X-Forwarded-Host":"localhost","X-Forwarded-Path":"/jwt/headers","X-Forwarded-Prefix":"/jwt","X-Kong-Request-Id":"d9044c20cf228676ea00b10b1f7d6367"}}
+
+HTTP 200

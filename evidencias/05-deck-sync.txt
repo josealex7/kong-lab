@@ -1,0 +1,43 @@
+$ deck gateway diff kong.yaml
+creating consumer app-a
+creating consumer app-c
+creating consumer app-b
+creating key-auth app-b for consumer app-b
+creating key-auth app-a for consumer app-a
+creating jwt-auth app-c-iss for consumer app-c
+creating acl-group interno for consumer app-a
+creating route httpbin-jwt
+creating plugin acl for route httpbin-route
+creating plugin jwt for route httpbin-jwt
+creating plugin key-auth for route httpbin-route
+deleting plugin ip-restriction for route httpbin-restringida
+deleting plugin request-transformer for service httpbin
+deleting plugin cors for service httpbin
+deleting plugin rate-limiting for service httpbin
+deleting route httpbin-restringida
+Summary:
+  Created: 11
+  Updated: 0
+  Deleted: 5
+
+$ deck gateway sync kong.yaml
+creating consumer app-c
+creating consumer app-a
+creating consumer app-b
+creating key-auth app-b for consumer app-b
+creating key-auth app-a for consumer app-a
+creating jwt-auth app-c-iss for consumer app-c
+creating acl-group interno for consumer app-a
+creating route httpbin-jwt
+creating plugin key-auth for route httpbin-route
+creating plugin jwt for route httpbin-jwt
+creating plugin acl for route httpbin-route
+deleting plugin ip-restriction for route httpbin-restringida
+deleting plugin request-transformer for service httpbin
+deleting plugin cors for service httpbin
+deleting plugin rate-limiting for service httpbin
+deleting route httpbin-restringida
+Summary:
+  Created: 11
+  Updated: 0
+  Deleted: 5
