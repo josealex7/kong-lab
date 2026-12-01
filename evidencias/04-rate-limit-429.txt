@@ -1,0 +1,51 @@
+# rate-limiting: minute=5, policy=local (la petición anterior ya consumió 1 del minuto)
+$ curl -i http://localhost:8000/httpbin/get   # petición 1
+HTTP/1.1 200 OK
+X-RateLimit-Remaining-Minute: 3
+RateLimit-Limit: 5
+RateLimit-Remaining: 3
+RateLimit-Reset: 27
+X-RateLimit-Limit-Minute: 5
+$ curl -i http://localhost:8000/httpbin/get   # petición 2
+HTTP/1.1 200 OK
+X-RateLimit-Remaining-Minute: 2
+RateLimit-Limit: 5
+RateLimit-Remaining: 2
+RateLimit-Reset: 27
+X-RateLimit-Limit-Minute: 5
+$ curl -i http://localhost:8000/httpbin/get   # petición 3
+HTTP/1.1 200 OK
+X-RateLimit-Remaining-Minute: 1
+RateLimit-Limit: 5
+RateLimit-Remaining: 1
+RateLimit-Reset: 27
+X-RateLimit-Limit-Minute: 5
+$ curl -i http://localhost:8000/httpbin/get   # petición 4
+HTTP/1.1 200 OK
+X-RateLimit-Remaining-Minute: 0
+X-RateLimit-Limit-Minute: 5
+RateLimit-Remaining: 0
+RateLimit-Reset: 27
+RateLimit-Limit: 5
+$ curl -i http://localhost:8000/httpbin/get   # petición 5
+HTTP/1.1 429 Too Many Requests
+X-RateLimit-Remaining-Minute: 0
+X-RateLimit-Limit-Minute: 5
+RateLimit-Remaining: 0
+RateLimit-Reset: 26
+RateLimit-Limit: 5
+Retry-After: 26
+$ curl -i http://localhost:8000/httpbin/get   # petición 6
+HTTP/1.1 429 Too Many Requests
+X-RateLimit-Remaining-Minute: 0
+RateLimit-Limit: 5
+RateLimit-Remaining: 0
+RateLimit-Reset: 26
+X-RateLimit-Limit-Minute: 5
+Retry-After: 26
+
+$ curl -s http://localhost:8000/httpbin/get   # cuerpo del 429
+{
+  "message":"API rate limit exceeded",
+  "request_id":"6cbe30732d8a44161fed526470f8af15"
+}

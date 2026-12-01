@@ -1,0 +1,14 @@
+$ curl -i http://localhost:8000/restringida/get   # ip-restriction deny 0.0.0.0/0
+HTTP/1.1 403 Forbidden
+Content-Type: application/json; charset=utf-8
+vary: Origin
+Access-Control-Allow-Origin: http://localhost:3000
+X-Kong-Response-Latency: 1
+Server: kong/3.9.5
+X-Kong-Request-Id: 8db236585c0dcf5b9f6d0318919c227d
+
+{
+  "message":"IP address not allowed: 172.18.0.1",
+  "request_id":"8db236585c0dcf5b9f6d0318919c227d"
+}
+

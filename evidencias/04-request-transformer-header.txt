@@ -1,0 +1,2 @@
+$ curl -s http://localhost:8000/httpbin/headers   # request-transformer agrega x-lab: kong
+{"headers":{"Accept":"*/*","Connection":"keep-alive","Host":"httpbin","User-Agent":"curl/8.5.0","X-Forwarded-Host":"localhost","X-Forwarded-Path":"/httpbin/headers","X-Forwarded-Prefix":"/httpbin","X-Kong-Request-Id":"92342869ecca0f190b597618c57ed80e","X-Lab":"kong"}}

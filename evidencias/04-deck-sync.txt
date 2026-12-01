@@ -1,0 +1,25 @@
+$ deck gateway diff kong.yaml
+creating route httpbin-restringida
+creating plugin ip-restriction for route httpbin-restringida
+creating plugin cors for service httpbin
+creating plugin request-transformer for service httpbin
+creating plugin rate-limiting for service httpbin
+deleting route httpbin-por-host
+deleting route httpbin-solo-get
+Summary:
+  Created: 5
+  Updated: 0
+  Deleted: 2
+
+$ deck gateway sync kong.yaml
+creating route httpbin-restringida
+creating plugin cors for service httpbin
+creating plugin ip-restriction for route httpbin-restringida
+creating plugin request-transformer for service httpbin
+creating plugin rate-limiting for service httpbin
+deleting route httpbin-por-host
+deleting route httpbin-solo-get
+Summary:
+  Created: 5
+  Updated: 0
+  Deleted: 2

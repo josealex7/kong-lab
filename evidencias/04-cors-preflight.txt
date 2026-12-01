@@ -1,0 +1,10 @@
+$ curl -i -X OPTIONS http://localhost:8000/restringida/get -H 'Origin: http://localhost:3000' -H 'Access-Control-Request-Method: GET'   # preflight CORS
+HTTP/1.1 200 OK
+vary: Origin
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT
+Content-Length: 0
+X-Kong-Response-Latency: 1
+Server: kong/3.9.5
+X-Kong-Request-Id: 9ebb0331105e9348498c8b51cd826a6c
+
