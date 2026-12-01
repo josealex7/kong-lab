@@ -28,7 +28,7 @@ La evidencia sirve para reportar el avance del objetivo, así que cada actividad
 
 ## Estado al crear el repo (2026-11-30)
 
-- Actividad 1 en progreso; el resto pendiente.
+- Actividad 1 completada el 2026-12-01 (journey KGAC-101 de Kong Academy terminado; falta agregar el badge de Credly cuando llegue). El resto pendiente.
 - En este WSL no están `docker` ni `deck`: hay que activar la integración WSL de Docker Desktop (o instalar Docker) e instalar decK antes de la actividad 2/3.
 - El `docker-compose.yml` no se ha probado todavía.
 - Remoto: `git@github.com:josealex7/kong-lab.git` (SSH con `~/.ssh/id_ed25519_github`; push inicial el 2026-12-01).

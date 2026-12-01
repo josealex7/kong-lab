@@ -7,7 +7,7 @@ Cada carpeta corresponde a una actividad del plan; cada actividad termina con su
 
 | # | Actividad | Carpeta | Estado | Fecha cierre |
 |---|---|---|---|---|
-| 1 | Fundamentos de API Gateway y Kong | [01-fundamentos](01-fundamentos/) | En progreso | |
+| 1 | Fundamentos de API Gateway y Kong | [01-fundamentos](01-fundamentos/) | Completada (badge Credly pendiente) | 2026-12-01 |
 | 2 | Montar Kong Gateway en local con Docker | [02-docker](02-docker/) | Pendiente | |
 | 3 | Configurar Services y Routes básicos | [03-services-routes](03-services-routes/) | Pendiente | |
 | 4 | Plugins de tráfico y seguridad | [04-plugins-trafico-seguridad](04-plugins-trafico-seguridad/) | Pendiente | |

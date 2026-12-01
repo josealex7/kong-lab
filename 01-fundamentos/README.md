@@ -8,6 +8,7 @@
 - Orden de ejecución de plugins y fases (certificate, rewrite, access, response, log).
 
 ## Evidencia
-- [ ] `notas.md` con resumen propio de cada tema
-- [ ] Diagrama de la arquitectura (imagen o Mermaid)
-- [ ] Certificados o capturas de cursos de Kong Academy
+- [x] `notas.md` con resumen de cada tema (revisado)
+- [x] Diagrama de la arquitectura en Mermaid (en `notas.md`)
+- [x] Capturas de Kong Academy: KGLL-117 con 89% (`../evidencias/01-kgll-117-*.png`) y journey KGAC-101 Kong Gateway Foundations completado (`../evidencias/01-kgac-101-completado.png`)
+- [ ] Badge de Credly de KGAC-101 (`../evidencias/01-kgac-101-badge.png`), pendiente de que llegue
