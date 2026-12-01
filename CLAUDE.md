@@ -31,7 +31,8 @@ La evidencia sirve para reportar el avance del objetivo, así que cada actividad
 - Actividad 1 en progreso; el resto pendiente.
 - En este WSL no están `docker` ni `deck`: hay que activar la integración WSL de Docker Desktop (o instalar Docker) e instalar decK antes de la actividad 2/3.
 - El `docker-compose.yml` no se ha probado todavía.
-- El repo es local; falta crear el remoto en GitHub y hacer `git push -u origin main`.
+- Remoto: `git@github.com:josealex7/kong-lab.git` (SSH con `~/.ssh/id_ed25519_github`; push inicial el 2026-12-01).
+- Los commits de este repo usan el correo personal vía `git config --local user.email`; el global es el del trabajo y no se toca.
 
 ## Cómo ayudar
 
