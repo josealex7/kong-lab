@@ -6,6 +6,14 @@ services:
       - name: httpbin-route
         paths:
           - /httpbin
+      # Ruta para practicar ip-restriction: niega cualquier IP, así que siempre responde 403.
+      - name: httpbin-restringida
+        paths:
+          - /restringida
+        plugins:
+          - name: ip-restriction
+            config:
+              deny: ["0.0.0.0/0"]
     plugins:
       - name: rate-limiting
         config:

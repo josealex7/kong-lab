@@ -22,12 +22,12 @@ Cada carpeta corresponde a una actividad del plan; cada actividad termina con su
 cd 02-docker
 docker compose up -d
 curl -i http://localhost:8001          # Admin API
-open http://localhost:8002             # Kong Manager
+explorer.exe http://localhost:8002     # Kong Manager (desde WSL; o abrir la URL en el navegador)
 curl -i http://localhost:8000          # Proxy (404 hasta crear rutas)
 ```
 
 ## Convención de evidencia
 
-- Capturas y salidas de comandos en `evidencias/<actividad>-<descripcion>.png|txt`.
-- Un commit por actividad terminada: `feat(0N): <actividad>`.
+- Capturas y salidas de comandos en `evidencias/<NN>-<descripcion>.png|txt` (ej. `04-rate-limit-429.txt`).
+- Un commit por actividad terminada: `feat(NN): <actividad>`.
 - Cada carpeta tiene un checklist de evidencia en su README.

@@ -8,6 +8,12 @@ consumers:
   - username: app-b
     keyauth_credentials:
       - key: key-app-b
+  # Secreto solo de laboratorio: no reutilizar fuera de este repo.
+  - username: app-c
+    jwt_secrets:
+      - key: app-c-iss
+        algorithm: HS256
+        secret: secreto-de-laboratorio-app-c-0123456789
 services:
   - name: httpbin
     url: http://httpbin:80
@@ -15,8 +21,13 @@ services:
       - name: httpbin-route
         paths:
           - /httpbin
-    plugins:
-      - name: key-auth
-      - name: acl
-        config:
-          allow: ["interno"]
+        plugins:
+          - name: key-auth
+          - name: acl
+            config:
+              allow: ["interno"]
+      - name: httpbin-jwt
+        paths:
+          - /jwt
+        plugins:
+          - name: jwt
