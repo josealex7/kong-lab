@@ -1,0 +1,12 @@
+$ curl -i http://localhost:8000/httpbin/get
+HTTP/1.1 200 OK
+Content-Type: application/json
+Server: gunicorn
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+X-Kong-Upstream-Latency: 10
+X-Kong-Proxy-Latency: 100
+Via: 1.1 kong/3.9.5
+X-Kong-Request-Id: e8fa517aeb1d3b449a649e1fc6457346
+
+{"args":{},"headers":{"Accept":"*/*","Connection":"keep-alive","Host":"httpbin","User-Agent":"curl/8.5.0","X-Forwarded-Host":"localhost","X-Forwarded-Path":"/httpbin/get","X-Forwarded-Prefix":"/httpbin","X-Kong-Request-Id":"e8fa517aeb1d3b449a649e1fc6457346"},"origin":"172.18.0.1","url":"http://httpbin/get"}

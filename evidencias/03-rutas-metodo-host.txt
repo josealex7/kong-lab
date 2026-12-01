@@ -1,0 +1,20 @@
+## Ruta por método (httpbin-solo-get: solo GET)
+$ curl -s -o /dev/null -w '%{http_code}' -X GET  http://localhost:8000/solo-get/get
+200
+$ curl -i -X POST http://localhost:8000/solo-get/post
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+X-Kong-Response-Latency: 1
+Server: kong/3.9.5
+X-Kong-Request-Id: b07a0e41bc5bd31abf4a8e181fc56c26
+
+{
+  "message":"no Route matched with those values",
+  "request_id":"b07a0e41bc5bd31abf4a8e181fc56c26"
+}
+
+## Ruta por host (httpbin-por-host: Host api.lab.local)
+$ curl -s -H 'Host: api.lab.local' http://localhost:8000/headers
+{"headers":{"Accept":"*/*","Connection":"keep-alive","Host":"httpbin","User-Agent":"curl/8.5.0","X-Forwarded-Host":"api.lab.local","X-Forwarded-Path":"/headers","X-Kong-Request-Id":"ae88103c70efea4d84571e109184c662"}}
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/headers   # sin Host
+404

@@ -1,0 +1,19 @@
+$ deck gateway diff kong.yaml
+creating service httpbin
+creating route httpbin-solo-get
+creating route httpbin-route
+creating route httpbin-por-host
+Summary:
+  Created: 4
+  Updated: 0
+  Deleted: 0
+
+$ deck gateway sync kong.yaml
+creating service httpbin
+creating route httpbin-por-host
+creating route httpbin-solo-get
+creating route httpbin-route
+Summary:
+  Created: 4
+  Updated: 0
+  Deleted: 0

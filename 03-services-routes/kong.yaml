@@ -3,7 +3,18 @@ services:
   - name: httpbin
     url: http://httpbin:80
     routes:
+      # Por path: /httpbin/get -> /get en httpbin (strip_path quita /httpbin)
       - name: httpbin-route
         paths:
           - /httpbin
         strip_path: true
+      # Por método: solo GET en /solo-get; un POST no coincide y da 404
+      - name: httpbin-solo-get
+        paths:
+          - /solo-get
+        methods:
+          - GET
+      # Por host: solo peticiones con Host: api.lab.local
+      - name: httpbin-por-host
+        hosts:
+          - api.lab.local
