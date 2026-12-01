@@ -1,0 +1,20 @@
+_format_version: "3.0"
+services:
+  - name: httpbin
+    url: http://httpbin:80
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 5
+          policy: local
+      - name: cors
+        config:
+          origins: ["http://localhost:3000"]
+      - name: request-transformer
+        config:
+          add:
+            headers: ["x-lab:kong"]

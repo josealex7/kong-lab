@@ -1,0 +1,9 @@
+_format_version: "3.0"
+services:
+  - name: httpbin
+    url: http://httpbin:80
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+        strip_path: true

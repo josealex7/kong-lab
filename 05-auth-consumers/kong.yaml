@@ -1,0 +1,22 @@
+_format_version: "3.0"
+consumers:
+  - username: app-a
+    keyauth_credentials:
+      - key: key-app-a
+    acls:
+      - group: interno
+  - username: app-b
+    keyauth_credentials:
+      - key: key-app-b
+services:
+  - name: httpbin
+    url: http://httpbin:80
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+    plugins:
+      - name: key-auth
+      - name: acl
+        config:
+          allow: ["interno"]
