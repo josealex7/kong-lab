@@ -1,0 +1,31 @@
+## Caso 1: /v2 (service httpbin-v2 -> http://httpbin:8080)
+$ curl -i http://localhost:8000/v2/get
+HTTP/1.1 502 Bad Gateway
+Content-Type: application/json; charset=utf-8
+Kong-Request-ID: ad666daf-7c2a-49b7-aa1b-f3c417cfcc68#2
+X-Kong-Upstream-Latency: 2
+X-Kong-Proxy-Latency: 1
+Via: 1.1 kong/3.9.5
+Server: kong/3.9.5
+X-Kong-Request-Id: 66862d48c06288756e4033738b26615c
+
+{
+  "message":"An invalid response was received from the upstream server",
+  "request_id":"66862d48c06288756e4033738b26615c"
+}
+
+
+## Caso 2: /pagos (service pagos -> http://pagos-api:80)
+$ curl -i http://localhost:8000/pagos/get
+HTTP/1.1 503 Service Temporarily Unavailable
+Content-Type: application/json; charset=utf-8
+Kong-Request-ID: ad666daf-7c2a-49b7-aa1b-f3c417cfcc68#3
+X-Kong-Response-Latency: 291
+Server: kong/3.9.5
+X-Kong-Request-Id: 89eefd2b29e5d117c0ca306a1c232615
+
+{
+  "message":"name resolution failed",
+  "request_id":"89eefd2b29e5d117c0ca306a1c232615"
+}
+

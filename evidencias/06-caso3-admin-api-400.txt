@@ -1,0 +1,22 @@
+## Caso 3: Admin API rechaza un plugin mal configurado
+$ curl -i -X POST localhost:8001/services/httpbin/plugins -d name=rate-limiting
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: http://localhost:8002
+Access-Control-Allow-Credentials: true
+X-Kong-Admin-Latency: 8
+Server: kong/3.9.5
+
+{"message":"schema violation (at least one of these fields must be non-empty: 'config.second', 'config.minute', 'config.hour', 'config.day', 'config.month', 'config.year')","name":"schema violation","fields":{"@entity":["at least one of these fields must be non-empty: 'config.second', 'config.minute', 'config.hour', 'config.day', 'config.month', 'config.year'"]},"code":2}
+
+
+$ curl -i -X POST localhost:8001/services/httpbin/plugins -d name=rate-limiting -d config.minute=abc
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: http://localhost:8002
+Access-Control-Allow-Credentials: true
+X-Kong-Admin-Latency: 7
+Server: kong/3.9.5
+
+{"message":"schema violation (config.minute: expected a number)","name":"schema violation","fields":{"config":{"minute":"expected a number"}},"code":2}
+

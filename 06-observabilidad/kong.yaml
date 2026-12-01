@@ -1,0 +1,39 @@
+_format_version: "3.0"
+services:
+  - name: httpbin
+    url: http://httpbin:80
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+  # Caso 1 de troubleshooting: estaba en el puerto 8080 (502 Connection refused); httpbin escucha en 80.
+  - name: httpbin-v2
+    url: http://httpbin:80
+    routes:
+      - name: httpbin-v2-route
+        paths:
+          - /v2
+  # Caso 2 de troubleshooting: apuntaba a pagos-api, que no existe (503 name resolution failed).
+  # Se corrige apuntando al contenedor real del laboratorio.
+  - name: pagos
+    url: http://httpbin:80
+    routes:
+      - name: pagos-route
+        paths:
+          - /pagos
+plugins:
+  # Plugins globales: aplican a todas las rutas
+  - name: prometheus
+    config:
+      status_code_metrics: true
+      latency_metrics: true
+      bandwidth_metrics: true
+      upstream_health_metrics: true
+  - name: correlation-id
+    config:
+      header_name: Kong-Request-ID
+      generator: uuid#counter
+      echo_downstream: true
+  - name: file-log
+    config:
+      path: /tmp/kong-file-log.json

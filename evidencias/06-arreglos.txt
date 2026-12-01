@@ -1,0 +1,96 @@
+## Caso 3: corregido con un valor numérico
+$ curl -i -X POST localhost:8001/services/httpbin/plugins -d name=rate-limiting -d config.minute=10
+HTTP/1.1 201 Created
+{"consumer":null,"name":"rate-limiting","protocols":["grpc","grpcs","http","https"],"route":null,"enabled":true,"tags":nu…
+
+# Este plugin se creó fuera de decK; el siguiente sync lo detecta como sobrante y lo borra:
+$ deck gateway diff 06-observabilidad/kong.yaml   # ya con los casos 1 y 2 corregidos
+updating service pagos  {
+   "connect_timeout": 60000,
+   "enabled": true,
+-  "host": "pagos-api",
++  "host": "httpbin",
+   "id": "bbeb0260-2447-4c25-97b2-c9a1de4d702b",
+   "name": "pagos",
+   "port": 80,
+   "protocol": "http",
+   "read_timeout": 60000,
+   "retries": 5,
+   "write_timeout": 60000
+ }
+
+updating service httpbin-v2  {
+   "connect_timeout": 60000,
+   "enabled": true,
+   "host": "httpbin",
+   "id": "53a196eb-f658-4c96-bd14-9fbb45c9db3f",
+   "name": "httpbin-v2",
+-  "port": 8080,
++  "port": 80,
+   "protocol": "http",
+   "read_timeout": 60000,
+   "retries": 5,
+   "write_timeout": 60000
+ }
+
+deleting plugin rate-limiting for service httpbin
+Summary:
+  Created: 0
+  Updated: 2
+  Deleted: 1
+
+$ deck gateway sync 06-observabilidad/kong.yaml
+updating service pagos  {
+   "connect_timeout": 60000,
+   "enabled": true,
+-  "host": "pagos-api",
++  "host": "httpbin",
+   "id": "bbeb0260-2447-4c25-97b2-c9a1de4d702b",
+   "name": "pagos",
+   "port": 80,
+   "protocol": "http",
+   "read_timeout": 60000,
+   "retries": 5,
+   "write_timeout": 60000
+ }
+
+updating service httpbin-v2  {
+   "connect_timeout": 60000,
+   "enabled": true,
+   "host": "httpbin",
+   "id": "53a196eb-f658-4c96-bd14-9fbb45c9db3f",
+   "name": "httpbin-v2",
+-  "port": 8080,
++  "port": 80,
+   "protocol": "http",
+   "read_timeout": 60000,
+   "retries": 5,
+   "write_timeout": 60000
+ }
+
+deleting plugin rate-limiting for service httpbin
+Summary:
+  Created: 0
+  Updated: 2
+  Deleted: 1
+
+## Verificación después del arreglo
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/v2/get
+502
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/pagos/get
+503
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/httpbin/get
+200
+
+## Verificación repetida unos segundos después del sync
+$ date -Iseconds
+2026-12-01T18:04:53-05:00
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/v2/get
+200
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/pagos/get
+200
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/httpbin/get
+200
+$ curl -s localhost:8001/services/httpbin-v2 (host, port) y /services/pagos (host)
+httpbin 80
+httpbin 80

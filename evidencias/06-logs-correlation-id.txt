@@ -1,0 +1,29 @@
+$ curl -i http://localhost:8000/httpbin/get   # correlation-id con echo_downstream
+HTTP/1.1 200 OK
+Kong-Request-ID: 2464240c-643f-4414-9749-b7b2a2be7140#3
+X-Kong-Request-Id: 88f9c825c343e8244754324e7478f258
+
+$ docker compose exec kong tail -n 1 /tmp/kong-file-log.json   # file-log de esa petición (resumido)
+{
+  "request": {
+    "method": "GET",
+    "uri": "/httpbin/get",
+    "kong-request-id": "2464240c-643f-4414-9749-b7b2a2be7140#3"
+  },
+  "response": {
+    "status": 200
+  },
+  "route": "httpbin-route",
+  "service": "httpbin",
+  "latencies": {
+    "proxy": 1,
+    "kong": 1,
+    "receive": 0,
+    "request": 2
+  },
+  "client_ip": "172.18.0.1",
+  "started_at": 1796166305116
+}
+
+$ docker compose exec kong wc -l /tmp/kong-file-log.json
+17 /tmp/kong-file-log.json

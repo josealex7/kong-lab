@@ -1,0 +1,23 @@
+$ deck gateway sync kong.yaml   # versión con los dos errores provocados
+creating service pagos
+creating service httpbin-v2
+creating route httpbin-v2-route
+creating route pagos-route
+creating plugin prometheus (global)
+creating plugin correlation-id (global)
+creating plugin file-log (global)
+deleting plugin acl for route httpbin-route
+deleting plugin key-auth for route httpbin-route
+deleting plugin jwt for route httpbin-jwt
+deleting route httpbin-jwt
+deleting key-auth app-b for consumer app-b
+deleting key-auth app-a for consumer app-a
+deleting jwt-auth app-c-iss for consumer app-c
+deleting acl-group interno for consumer app-a
+deleting consumer app-c
+deleting consumer app-a
+deleting consumer app-b
+Summary:
+  Created: 7
+  Updated: 0
+  Deleted: 11

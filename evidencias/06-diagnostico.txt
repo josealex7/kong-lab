@@ -1,0 +1,14 @@
+## Caso 1: buscar el request_id del 502 en el log de errores
+$ docker compose logs kong | grep 66862d48c06288756e4033738b26615c | grep -c 'Connection refused'
+6
+$ docker compose logs kong | grep 66862d48c06288756e4033738b26615c | grep error | head -1
+2026/12/01 23:04:20 [error] 1410#0: *8046 connect() failed (111: Connection refused) while connecting to upstream, client: 172.18.0.1, server: kong, request: "GET /v2/get HTTP/1.1", upstream: "http://172.18.0.2:8080/get", host: "localhost:8000", request_id: "66862d48c06288756e4033738b26615c"
+$ curl -s localhost:8001/services/httpbin-v2   (host, port, retries)
+{'name': 'httpbin-v2', 'host': 'httpbin', 'port': 8080, 'retries': 5, 'connect_timeout': 60000}
+
+## Caso 2: buscar el request_id del 503
+$ docker compose logs kong | grep 89eefd2b29e5d117c0ca306a1c232615 | grep error
+2026/12/01 23:04:20 [error] 1410#0: *8053 [lua] init.lua:381: execute(): DNS resolution failed: dns server error: 3 name error. Tried: ["(short)pagos-api:(na) - cache-miss","pagos-api:33 - cache-miss/querying/dns server error: 3 name error","pagos-api:1 - cache-miss/querying/dns server error: 3 name error","pagos-api:5 - cache-miss/querying/dns server error: 3 name error"], client: 172.18.0.1, server: kong, request: "GET /pagos/get HTTP/1.1", host: "localhost:8000", request_id: "89eefd2b29e5d117c0ca306a1c232615"
+$ docker compose exec kong getent hosts pagos-api httpbin
+172.18.0.2      httpbin
+(exit 2; pagos-api no resuelve, httpbin sí)

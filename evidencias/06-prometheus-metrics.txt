@@ -1,0 +1,18 @@
+$ curl -s localhost:8001/metrics | grep -E '^kong_(http_requests_total|upstream_target_health|nginx_requests_total|datastore_reachable|kong_latency_ms_count|request_latency_ms_count)'
+kong_datastore_reachable 1
+kong_http_requests_total{service="httpbin",route="httpbin-route",code="200",source="service",workspace="default",consumer=""} 8
+kong_http_requests_total{service="httpbin",route="httpbin-route",code="500",source="service",workspace="default",consumer=""} 2
+kong_http_requests_total{service="httpbin-v2",route="httpbin-v2-route",code="200",source="service",workspace="default",consumer=""} 1
+kong_http_requests_total{service="httpbin-v2",route="httpbin-v2-route",code="502",source="kong",workspace="default",consumer=""} 2
+kong_http_requests_total{service="pagos",route="pagos-route",code="200",source="service",workspace="default",consumer=""} 1
+kong_http_requests_total{service="pagos",route="pagos-route",code="503",source="kong",workspace="default",consumer=""} 2
+kong_kong_latency_ms_count{service="httpbin",route="httpbin-route",workspace="default"} 10
+kong_kong_latency_ms_count{service="httpbin-v2",route="httpbin-v2-route",workspace="default"} 3
+kong_kong_latency_ms_count{service="pagos",route="pagos-route",workspace="default"} 3
+kong_nginx_requests_total{node_id="a6039806-f546-4a79-96dc-af9588f581a7",subsystem="http"} 391
+kong_request_latency_ms_count{service="httpbin",route="httpbin-route",workspace="default"} 10
+kong_request_latency_ms_count{service="httpbin-v2",route="httpbin-v2-route",workspace="default"} 3
+kong_request_latency_ms_count{service="pagos",route="pagos-route",workspace="default"} 3
+kong_upstream_latency_ms_count{service="httpbin",route="httpbin-route",workspace="default"} 10
+kong_upstream_latency_ms_count{service="httpbin-v2",route="httpbin-v2-route",workspace="default"} 3
+kong_upstream_latency_ms_count{service="pagos",route="pagos-route",workspace="default"} 1
