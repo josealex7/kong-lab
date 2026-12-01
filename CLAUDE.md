@@ -1,0 +1,42 @@
+# Contexto del repo
+
+Laboratorio personal de preparación para el examen **Kong Gateway Certified Associate (KGCA)**.
+Es independiente del trabajo del cliente: no traer código, datos, nombres ni configuraciones de otros proyectos.
+
+## Objetivo
+
+El plan tiene 8 actividades. Las 7 primeras deben dejar evidencia de estudio y práctica; la 8 es agendar y aprobar el examen.
+La evidencia sirve para reportar el avance del objetivo, así que cada actividad termina con:
+
+1. Su checklist de evidencia completo en el README de la carpeta.
+2. Capturas o salidas de comandos en `evidencias/` con nombre `<NN>-<descripcion>.png|txt` (ej. `04-rate-limit-429.txt`).
+3. Un commit propio: `feat(NN): <actividad>`.
+4. La fila de la actividad actualizada en el `README.md` raíz (estado y fecha de cierre).
+
+## Estructura
+
+| Carpeta | Actividad |
+|---|---|
+| `01-fundamentos/` | Fundamentos de API Gateway y Kong (`notas.md`) |
+| `02-docker/` | Kong 3.9 + Postgres + migraciones + httpbin con `docker compose` |
+| `03-services-routes/` | Services y Routes con decK (`kong.yaml`) |
+| `04-plugins-trafico-seguridad/` | rate-limiting, cors, request-transformer, ip-restriction |
+| `05-auth-consumers/` | key-auth, acl, jwt, consumers |
+| `06-observabilidad/` | prometheus, logs, casos de troubleshooting |
+| `07-simulacros/` | Tabla de simulacros: fecha, fuente, puntaje, temas débiles |
+| `08-examen/` | Agenda, presentación y certificado |
+
+## Estado al crear el repo (2026-11-30)
+
+- Actividad 1 en progreso; el resto pendiente.
+- En este WSL no están `docker` ni `deck`: hay que activar la integración WSL de Docker Desktop (o instalar Docker) e instalar decK antes de la actividad 2/3.
+- El `docker-compose.yml` no se ha probado todavía.
+- El repo es local; falta crear el remoto en GitHub y hacer `git push -u origin main`.
+
+## Cómo ayudar
+
+- Guiar la práctica de cada actividad y generar la evidencia (comandos, salidas, capturas) a medida que se hace.
+- Explicar los temas del examen con ejemplos que se puedan correr en este laboratorio.
+- Preguntas de práctica tipo examen para los simulacros, registrando el puntaje en `07-simulacros/README.md`.
+- No inventar evidencia: solo registrar lo que realmente se ejecutó.
+- Commits en español, uno por actividad o avance relevante.
